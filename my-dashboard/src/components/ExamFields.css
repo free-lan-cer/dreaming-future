@@ -1,0 +1,49 @@
+.exam-fields .study-item {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 10px 13px 12px;
+  margin-bottom: 12px;
+}
+.exam-fields .study-item > .row { margin-bottom: 7px; }
+.exam-fields .study-item strong { font-size: 13px; color: var(--purple); }
+.exam-fields .study-item button {
+  font-size: 12px;
+  font-weight: 650;
+  color: #a03d48;
+  padding: 6px 8px;
+  border-radius: 7px;
+}
+.exam-fields .study-item button:hover { background: #fff0f3; }
+.exam-fields .study-inputs {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+.exam-fields select {
+  min-width: 0;
+  height: 44px;
+  padding: 0 8px;
+  border: 1px solid #dcd6f3;
+  border-radius: 9px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+.exam-fields .study-meter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--purple);
+  font-weight: 650;
+  font-size: 12px;
+}
+.exam-fields progress { flex: 1; min-width: 0; height: 6px; margin: 0; }
+.exam-fields .form-error { margin-top: 10px; }
+@media (max-width: 560px) {
+  .exam-fields .study-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exam-fields .study-item { padding: 9px 10px 12px; }
+}

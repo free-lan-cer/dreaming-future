@@ -1,0 +1,67 @@
+.day-clock {
+  width: min(100%, 320px);
+  margin-inline: auto;
+  position: relative;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.day-clock svg { width: 100%; height: auto; display: block; }
+.day-clock text {
+  font-size: 13.5px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 720;
+  pointer-events: none;
+}
+.day-clock .dc-hour { fill: #665f84; font-size: 14px; }
+.day-clock .dc-band { fill: none; stroke-width: 48; }
+.day-clock .dc-band[role=button] { cursor: pointer; }
+.day-clock .dc-band[role=button]:hover { filter: brightness(.94); }
+.day-clock .dc-highlight {
+  fill: none;
+  stroke-width: 4;
+  stroke: var(--purple);
+  opacity: 0;
+  pointer-events: none;
+}
+.day-clock .dc-band:focus-visible { outline: none; }
+.day-clock .dc-band:focus-visible + .dc-highlight,
+.day-clock .dc-highlight[data-selected=true] { opacity: 1; }
+.day-clock .dc-overlay { pointer-events: none; }
+.day-clock .dc-now { stroke-linecap: round; }
+.day-clock .dc-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 32%;
+  gap: 1cqi;
+  text-align: center;
+  line-height: 1.25;
+  pointer-events: none;
+}
+.day-clock .dc-center time {
+  font-size: 10.5cqi;
+  font-weight: 790;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  color: #342c62;
+}
+.day-clock .dc-center b { color: #342c62; font-size: 5.1cqi; white-space: nowrap; }
+.day-clock .dc-center span {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(12px, 5cqi, 16px);
+  font-weight: 700;
+  color: var(--purple);
+}
+.day-clock .dc-center small {
+  font-size: clamp(10px, 4.25cqi, 13px);
+  white-space: nowrap;
+  color: #69627f;
+}

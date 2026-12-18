@@ -1,0 +1,58 @@
+.diet-overview {
+  border-radius: 16px;
+  background: linear-gradient(115deg, #f2efff, #f8f7ff);
+  padding: 16px;
+  container-type: inline-size;
+  color: #5e5878;
+  font-variant-numeric: tabular-nums;
+}
+.diet-summary { display: flex; align-items: center; gap: 20px; }
+.diet-ring {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  flex: none;
+  position: relative;
+  text-align: center;
+  font-size: 11px;
+}
+.diet-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.diet-ring circle { fill: none; stroke-width: 9; stroke: #dfdaf6; }
+.diet-ring circle + circle { stroke: #7061cf; stroke-linecap: round; }
+.diet-ring[aria-valuenow="0"] circle + circle { visibility: hidden; }
+.diet-ring[aria-valuenow="100"] circle + circle { stroke: #289482; }
+.diet-ring strong { display: block; font-size: 21px; line-height: 1.2; color: var(--purple); }
+.diet-journey { flex: 1; }
+.diet-journey .row { flex-wrap: wrap; gap: 4px; }
+.diet-journey .row b { color: #342c65; font-size: 15px; }
+.diet-journey .row span { font-size: 12px; color: #23695e; background: #e0f5ee; padding: 3px 8px; border-radius: 10px; }
+.diet-journey dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 10px 0 0; gap: 7px; }
+.diet-journey dt { font-size: 12px; }
+.diet-journey dd { margin: 0; font-size: 18px; font-weight: 730; color: #383253; }
+.diet-journey dl div:nth-child(2) dd { color: var(--purple); }
+.diet-journey dd small { font-size: 12px; font-weight: 550; margin-left: 2px; }
+.diet-pace {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-top: 1px solid #e2ddf6;
+  padding-top: 11px;
+  gap: 5px;
+  margin-top: 13px;
+  font-size: 12.5px;
+}
+.diet-pace b { color: var(--purple); }
+.diet-pace small { width: 100%; font-size: 11.5px; }
+@container (max-width: 340px) {
+  .diet-summary { gap: 12px; }
+  .diet-ring { width: 70px; height: 70px; }
+  .diet-ring strong { font-size: 18px; }
+  .diet-journey dd { font-size: 15px; }
+  .diet-journey dd small { font-size: 10px; }
+  .diet-journey dl { gap: 4px; margin-top: 7px; }
+}
+@container (max-width: 262px) {
+  .diet-summary { display: grid; justify-items: center; gap: 7px; }
+  .diet-journey { width: 100%; }
+}

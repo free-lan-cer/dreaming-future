@@ -1,0 +1,72 @@
+.savings-breakdown {
+  container-type: inline-size;
+  margin-top: 14px;
+  padding: 15px;
+  border: 1px solid #e6e1fa;
+  border-radius: 14px;
+  background: #faf9ff;
+  color: #625c77;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.savings-breakdown .savings-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.savings-breakdown .savings-total strong {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -.04em;
+  color: #3e3486;
+}
+.savings-breakdown .savings-total b { margin-left: 6px; font-size: 13px; color: #494364; }
+.savings-breakdown .initial { --tone: #7160c9; }
+.savings-breakdown .deposits { --tone: #aa99ec; }
+.savings-breakdown .gain { --tone: #49b6a1; }
+.savings-breakdown .loss { --tone: #d7727c; }
+.savings-breakdown .savings-bar {
+  height: 9px;
+  background: #ece9f7;
+  display: flex;
+  border-radius: 9px;
+  overflow: hidden;
+  position: relative;
+  margin: 12px 0;
+}
+.savings-breakdown .savings-bar span { background: var(--tone); }
+.savings-breakdown .savings-bar .loss { position: absolute; inset: 0 0 0 auto; }
+.savings-breakdown dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+.savings-breakdown dt::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+.savings-breakdown dd { margin: 3px 0 0; font-weight: 700; color: #322e50; font-size: 13px; }
+.savings-breakdown .gain dd { color: #167464; }
+.savings-breakdown .loss dd { color: #a43b4c; }
+.savings-breakdown .savings-terms {
+  margin-top: 11px;
+  border-top: 1px solid #e6e1fa;
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+}
+@container (max-width: 390px) {
+  .savings-breakdown dl { grid-template-columns: minmax(0, 1fr); }
+  .savings-breakdown dl > div { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .savings-breakdown dd { margin: 0 0 0 auto; }
+  .savings-breakdown .savings-total { display: grid; }
+}

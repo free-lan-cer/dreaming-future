@@ -1,0 +1,37 @@
+dialog:has(.calendar-event-form) { width: min(560px, 100% - 28px); }
+.calendar-event-form { margin-top: 17px; }
+.calendar-event-form .event-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.calendar-event-form select, .calendar-event-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid #dcd6f3;
+  border-radius: 9px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+.calendar-event-form select { height: 44px; }
+.calendar-event-form textarea { min-height: 78px; line-height: 1.5; }
+.calendar-event-form .all-day {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  min-height: 30px;
+  cursor: pointer;
+  color: #554aa4;
+}
+.calendar-event-form .all-day input { width: 18px; height: 18px; padding: 0; accent-color: var(--primary); }
+.calendar-event-form .optional { margin-left: 4px; color: var(--muted); font-size: 11px; font-weight: 500; }
+.calendar-event-form .form-error { margin: 0; color: #a03d48; }
+.calendar-event-form .actions { border-top: 1px solid var(--border); padding-top: 13px; }
+.calendar-event-form .delete { margin-right: auto; color: #b33f50; padding-inline: 10px; }
+.calendar-event-form .delete:hover { background: #fff0f3; }
+.actions .danger { color: #fff; background: #b33f50; }
+@media (max-width: 480px) {
+  .calendar-event-form .event-form-row { gap: 7px; }
+  .calendar-event-form input, .calendar-event-form select, .calendar-event-form textarea { font-size: 16px; }
+}

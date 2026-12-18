@@ -1,0 +1,99 @@
+dialog:has(.diet-journal) { width: min(974px, 100% - 28px); }
+.diet-journal { font-variant-numeric: tabular-nums; }
+.journal-intro { margin: 8px 0 20px; flex-wrap: wrap; }
+.journal-intro strong { color: var(--purple); font-size: 16px; }
+.journal-intro span { color: #67617e; font-size: 13px; }
+.journal-jump { display: none; }
+.journal-visual, .diet-log, .journal-grid form { scroll-margin-top: 15px; }
+.journal-grid .pending-records { padding: 10px; background: #fff6e4; border-radius: 10px; color: #784e23; }
+.pending-records button { display: inline-block; font-weight: 650; text-decoration: underline; padding: 3px; }
+.journal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 22px;
+}
+.journal-grid form {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid #e6e1f7;
+  grid-template-columns: minmax(0, 1fr);
+}
+.today-link { color: var(--purple); font-size: 13px; padding: 5px 8px; border-radius: 7px; font-weight: 650; }
+.today-link:hover { background: #f4f2ff; }
+.journal-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.journal-extra { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.journal-fields .numeric-field input { padding-right: 32px; }
+.journal-fields .numeric-field > span { right: 9px; }
+.journal-grid textarea {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 450;
+  min-height: 80px;
+  max-height: 240px;
+  border-radius: 9px;
+  border: 1px solid #dcd6f3;
+  color: inherit;
+  padding: 10px 11px;
+  resize: vertical;
+  width: 100%;
+}
+.journal-grid textarea::placeholder { color: #837c98; }
+.journal-grid small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.journal-grid p { font-size: 12.5px; margin: 0; color: #645d81; line-height: 1.6; }
+.journal-grid .journal-help { margin-top: -6px; }
+.journal-grid .primary { padding: 12px; font-weight: 650; border-radius: 10px; }
+.journal-grid [role=status] { text-align: center; margin-top: -5px; }
+.journal-grid [role=alert] { color: #ae394c; }
+.journal-visual { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.journal-visual .weight-chart { padding-inline: 5px; }
+.diet-log { border-top: 1px solid #e9e5f8; margin-top: 22px; padding-top: 19px; }
+.diet-log h3 span { margin-left: 6px; font-size: 13px; color: var(--purple); }
+.diet-log ul { margin-top: 5px; }
+.diet-log li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+}
+.diet-log li + li { border-top: 1px solid #f0edf9; }
+.log-data { flex: 1 1 60%; }
+.log-main, .log-extras, .log-controls { display: flex; flex-wrap: wrap; align-items: center; }
+.log-main { gap: 5px 12px; }
+.log-main time { color: #5e5973; font-size: 13px; font-weight: 600; }
+.log-main strong { font-size: 16px; color: #483d93; }
+.log-main span { font-size: 12px; color: var(--muted); }
+.log-extras { gap: 5px; }
+.log-extras:not(:empty) { margin-top: 7px; }
+.log-extras span { background: #f5f3ff; color: #5c5578; padding: 4px 8px; border-radius: 8px; font-size: 12px; }
+.log-data p { margin: 7px 0 0; white-space: pre-wrap; font-size: 13px; color: #524f67; }
+.log-controls { gap: 7px; margin-left: auto; font-size: 12.5px; }
+.log-controls button { border-radius: 8px; padding: 8px 11px; background: #f4f2fe; color: var(--purple); font-weight: 650; }
+.log-controls button:hover { background: #eeeafd; }
+.log-controls .remove { color: #ad4053; background: #fff1f5; }
+.log-controls .remove:hover { background: #ffe8ec; }
+@media (max-width: 849px) {
+  dialog:has(.diet-journal) { width: min(540px, 100% - 28px); }
+  .journal-grid { grid-template-columns: minmax(0, 1fr); }
+  .journal-jump { display: flex; gap: 6px; margin: -4px 0 16px; }
+  .journal-jump button { flex: 1; border-radius: 9px; background: #f3f1ff; color: var(--purple); font-size: 13px; font-weight: 650; min-height: 38px; }
+}
+@media (max-width: 510px) {
+  .journal-grid form { padding: 0; border: none; }
+  .journal-grid textarea, .journal-grid input { font-size: 16px; }
+  .journal-fields { gap: 8px; }
+  .journal-grid .numeric-field input { padding-inline: 7px 25px; }
+  .journal-grid .numeric-field > span { right: 6px; }
+  .journal-extra input { font-size: 15px; }
+  .log-data { flex-basis: 100%; }
+}
+@media (max-width: 374px) {
+  .journal-fields:not(.journal-extra) { grid-template-columns: minmax(0, 1fr); }
+  .journal-extra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journal-extra label:last-child { grid-column: 1 / -1; }
+}

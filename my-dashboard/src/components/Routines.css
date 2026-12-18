@@ -1,0 +1,112 @@
+.routines { container-type: inline-size; }
+.routine-heading { flex-wrap: wrap; }
+.routine-heading h3 span { color: #6659c9; font-size: 12px; margin-left: 4px; }
+.routine-heading .icon { font-size: 16px; }
+.day-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin-top: 13px;
+}
+.clock-wrap { width: min(100%, 320px); justify-self: center; }
+.empty-plan { padding: 12px 0; }
+.empty-plan strong { font-size: 16px; }
+.empty-plan p { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.6; }
+.empty-plan .add-entry { font-size: 13px; padding: 10px; }
+
+.day-plan .dc-center .routine-symbol {
+  width: 9cqi;
+  height: 9cqi;
+  color: color-mix(in srgb, var(--slot) 82%, #231e4f);
+}
+.day-plan .dc-highlight[data-selected=true] { stroke: var(--slot); }
+.live-schedule, .day-list { font-variant-numeric: tabular-nums; }
+.now-card {
+  padding: 18px;
+  background: color-mix(in srgb, var(--slot) 9%, white);
+  border: 1px solid color-mix(in srgb, var(--slot) 17%, white);
+  border-radius: 16px;
+}
+.now-label {
+  color: color-mix(in srgb, var(--slot) 62%, #211a45);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.now-label::before, .coming-up strong::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--slot);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--slot) 13%, transparent);
+}
+.now-card strong {
+  display: block;
+  font-weight: 760;
+  font-size: 22px;
+  letter-spacing: -.04em;
+  line-height: 1.3;
+  margin-top: 7px;
+}
+.time-ruler {
+  color: color-mix(in srgb, var(--slot) 66%, #494265);
+  margin: 20px 2px 6px;
+  height: 12px;
+  position: relative;
+  background:
+    linear-gradient(currentColor 0 0) left 0 center / 1.5px 100% no-repeat,
+    linear-gradient(currentColor 0 0) right 0 center / 1.5px 100% no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 25%) left center / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 5%) left center / 100% 50% no-repeat;
+}
+.time-ruler::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  height: 20px;
+  width: 3px;
+  border-radius: 4px;
+  left: var(--position);
+  transform: translateX(-50%);
+  background: #e33762;
+  box-shadow: 0 0 0 2px white;
+}
+.time-range, .free-time, .no-upcoming, .coming-up .row { font-size: 13px; color: #635e7b; }
+.free-time { display: block; margin-top: 8px; }
+.coming-up, .no-upcoming { padding: 16px 6px 2px; }
+.coming-up .row b { color: #37344f; }
+.coming-up strong { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 16px; }
+.coming-up strong::before { background: var(--next); box-shadow: none; }
+.day-list { margin-top: 12px; border-top: 1px solid var(--border); }
+.day-list summary, .day-list button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.day-list summary { padding: 13px 2px 0; font-weight: 650; color: #504b69; list-style: none; }
+.day-list summary::-webkit-details-marker { display: none; }
+.day-list b { color: var(--purple); }
+.day-list summary .icon { margin-left: auto; transform: rotate(90deg); }
+.day-list[open] summary .icon { transform: rotate(-90deg); }
+.day-list ul { margin-top: 8px; }
+.day-list button { width: 100%; border-radius: 9px; padding: 9px 6px; text-align: left; gap: 10px; }
+.day-list button:hover { background: #f8f7fd; }
+.day-list button[aria-current] { background: color-mix(in srgb, var(--slot) 10%, white); }
+.day-list button span { color: #605b79; border-left: 4px solid var(--slot); padding-left: 7px; white-space: nowrap; }
+.day-list button strong { flex: 1; }
+@container (max-width: 460px) {
+  .day-plan { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .clock-wrap { max-width: 275px; }
+  .empty-plan { text-align: center; padding: 0; }
+  .empty-plan .add-entry { margin-top: 10px; }
+  .now-card { padding: 14px 16px; }
+  .time-ruler { margin-top: 14px; }
+  .day-list button { font-size: 12px; gap: 6px; }
+}
